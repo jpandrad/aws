@@ -151,3 +151,24 @@ AWS have 3 Load Balanacers Types:
 
 
 ## Direct Connect
+### Direct Connect Prising
+* Port Hours;
+* Outbound Data Transfer;
+
+### Summary
+1. Directly links on-premises with AWS without internet routing like a VPN;
+2. Offers greater throughput and a more secure, stable connection than VPN over the internet;
+3. Changes per Port hour and outbound data transfer;
+
+
+## VPC Peering
+### VPC Peering Pricing
+* No cost for VPC Peering connection creation;
+* Data transfer within an Availability Zone via VPC Peering is free
+* Data transfer across VPC Peering between Availability Zones incurs charges;
+
+### Summary
+1. Network connection between two VPCs that routes traffic between them;
+2. VPC Peering connects VPCs in the same/different regions and AWS accounts;
+3. No charge for creating a VPC Peering, data transfer that crosses Availability Zones is chargeable;
+4. VPC peering is not transitive;
