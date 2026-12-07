@@ -212,3 +212,6 @@ By default, Cloud Front used SSL/TLS with AWS CloudFront Certificate Domain (*.c
 6. TTL value decides content validity before an edge location requests the origin;
 7. Default TTL is 24 hours;
 8. Cache Invalidation - Invalidates objects at edge locations before their TTL expires;
+
+
+## Lambda@Edge
