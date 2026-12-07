@@ -172,3 +172,43 @@ AWS have 3 Load Balanacers Types:
 2. VPC Peering connects VPCs in the same/different regions and AWS accounts;
 3. No charge for creating a VPC Peering, data transfer that crosses Availability Zones is chargeable;
 4. VPC peering is not transitive;
+
+
+## Transit Gateway
+1. Transit Gateway simplify networking between VPCs and On-Primise environments;
+2. Allow for transitive routing;
+3. Must specify one subnet from each AZ to be used by the transit gateway to route traffic;
+4. Can peer with other Transit Gateways in different regions or AWS Accounts;
+
+
+## Private Link
+1. Allows resources in our VPC to connect to services as if they were in the same VPC;
+2. Used to connect to public AWS services (S3, CloudWatch) or to other VPCs in AWS;
+3. VPC endpoints facilitate communication between VPC instances and services;
+
+## CloudFront
+### CloudFront Time to Live (TTL)
+* Cached content at an edge location remains for a set time known as time to live (TTL);
+* TTL value decides content validaty before and edge location requests the origin;
+* Default TTL is 24 hours;
+* Can have objects expire at a specific time;
+
+### Cache Invalidations
+* invalidations are performed on a distribution;
+* You can invalidate all objects in a distribuition, a specific folder, or a specific object;
+* `/*` - Entire distribution;
+* `/file.txt` - Individual file;
+* `/images/*` - All objects in images directory;
+
+### SSL/TLS
+By default, Cloud Front used SSL/TLS with AWS CloudFront Certificate Domain (*.cloudfront.net), but if you want set your own custom domain name, then you can utilize `AWS Certificate Manager` for custom certificate domain.
+
+### Summary
+1. Delivers content via a worldwide network of data centers called edge location;
+2. Helps get content close to customers;
+3. Origin is the content source for CloudFront edge locations;
+4. Distribution is a unit of configuration for CloudFront;
+5. CloudFront distribuitions get a default domain name http://xyz.cloudfront.net;
+6. TTL value decides content validity before an edge location requests the origin;
+7. Default TTL is 24 hours;
+8. Cache Invalidation - Invalidates objects at edge locations before their TTL expires;
