@@ -76,7 +76,7 @@ These are the summaries of the AWS Network Service.
 * When you add a security group rule, it allows a certain type of traffic;
 * All security group rules "allow" traffic, there is no "deny" option for security groups;
 
-### NACLs rules can either allow or deny traffic
+NACLs rules can either allow or deny traffic
 
 ### Summary
 1. Stateless firewall required traffic to be explicitly permitted inbound and outbound;
@@ -215,3 +215,57 @@ By default, Cloud Front used SSL/TLS with AWS CloudFront Certificate Domain (*.c
 
 
 ## Lambda@Edge
+
+### When Do Functions Run?
+### CloudFront
+* When CloudFront receives a request from a viewer (viewer request)
+* Before CloudFront returns the response to the viewer (viewer response)
+
+### Lambda@Edge
+* When CloudFront forwards a request to the origin (origin request)
+* before CloudFront forwards a request to the origin (origin request)
+* When CloudFront receives a response from the origin (origin response)
+* Before CloudFront returns the response to the viewer (viewer response)
+
+### CloudFront Functions Use Cases
+Cloud Front functions are ideal for lightweight, short-running functions:
+1. Cache Key normalization;
+2. Header manipulation;
+3. URL redirects or rewrites;
+4. Request authorization;
+
+### Lambda@Edge Use Cases
+1. Long-running function take several milliseconds or more to complete;
+2. Configurable CPU and memory functions;
+3. Dependencies on third-party libaries (like AWS SDK for integrations with another AWS services);
+4. Network-depent functions;
+5. File system or HTTP Request Access functions;
+
+### Summary
+1. Allow you to run code at edge locations as close to users as possible;
+2. Can be used to manipulate requests/responses that flow through CloudFront;
+3. CloudFront functions are great for header manipulations, URL redirects, authorization;
+4. Lambda@Edge: long runtime, Network/File Access;
+
+
+## Glocal Accelerator
+1. Cloud Front is meant for caching data at the edge
+2. Global accelerator - Routing users to edge locations so they can immediately get on to the AWS network and optimeze the time taken to reach the apps, as the AWS global network is much faster and more efficient than the internet;
+
+
+## Route53
+1. AWS managed DNS service
+2. Route 53 is a global service;
+3. Hosted zones is a collection of DNS records;
+
+
+## Route 53 Application Recovery Controller
+Amazon Route 53 Application Recovery Controller is a service that continually monitors an application's ability to recovery from failures, and to control aplication recovery across multiple AWS Regions and Availability Zones.
+
+### Summary
+1. Amazon Route 53 Application Recovery Controller is a service that continually monitors your applications ability to recovery from failures;
+2. Route 53 ARC's capabilities make applcation recovery simpler and more reliable by eliminating manual steps;
+3. Cells are silos that contain an application's independent unit of failover. They group all AWS resources required for your application to oprerate independently;
+4. Recovery Group is a collection of cells that represent an application or group of applications that you want to check for failover readiness;
+5. Resources sets are resources that span multiple cells;
+6. A readiness check validates a set of AWS resources readiness to be failed over to;
